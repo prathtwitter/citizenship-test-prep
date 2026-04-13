@@ -9,6 +9,7 @@ import ch07 from './ch07-justice';
 import ch08 from './ch08-symbols';
 import ch09 from './ch09-economy';
 import ch10 from './ch10-regions';
+import ch11 from './ch11-timeline';
 
 export const chapters: Chapter[] = [
   ch01,
@@ -21,6 +22,7 @@ export const chapters: Chapter[] = [
   ch08,
   ch09,
   ch10,
+  ch11,
 ];
 
 export {
@@ -34,4 +36,5 @@ export {
   ch08,
   ch09,
   ch10,
+  ch11,
 };

@@ -7,7 +7,8 @@ import { CHAPTER_COLORS } from '../utils/constants';
 
 export function DashboardPage() {
   const { quizHistory } = useApp();
-  const attempts = quizHistory.attempts;
+  // Exclude review-mistakes attempts (quizNumber 0) from regular stats
+  const attempts = quizHistory.attempts.filter((a) => a.quizNumber !== 0);
 
   const avg = getAverageScore(attempts);
   const best = getBestScore(attempts);

@@ -11,19 +11,20 @@ export function HomePage() {
   const completedSections = Object.values(progress.chapters).reduce((sum, ch) => sum + ch.completedSections.length, 0);
   const studyPercent = totalSections > 0 ? (completedSections / totalSections) * 100 : 0;
 
-  const quizzesTaken = new Set(quizHistory.attempts.map((a) => a.quizNumber)).size;
+  const regularAttempts = quizHistory.attempts.filter((a) => a.quizNumber !== 0);
+  const quizzesTaken = new Set(regularAttempts.map((a) => a.quizNumber)).size;
   const quizPercent = (quizzesTaken / QUIZZES.length) * 100;
 
   const overallPercent = (studyPercent + quizPercent) / 2;
 
-  const lastAttempt = quizHistory.attempts[quizHistory.attempts.length - 1];
+  const lastAttempt = regularAttempts[regularAttempts.length - 1];
 
   const nextUnreadChapter = chapters.find((ch) => {
     const cp = progress.chapters[ch.id];
     return !cp || cp.completedSections.length < ch.sections.length;
   });
 
-  const nextQuiz = QUIZZES.find((q) => !quizHistory.attempts.some((a) => a.quizNumber === q.number));
+  const nextQuiz = QUIZZES.find((q) => !regularAttempts.some((a) => a.quizNumber === q.number));
 
   return (
     <div className="space-y-6 py-4">

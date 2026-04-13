@@ -10,9 +10,10 @@ import { poolCh07 } from './pool-ch07';
 import { poolCh08 } from './pool-ch08';
 import { poolCh09 } from './pool-ch09';
 import { poolCh10 } from './pool-ch10';
+import { poolBonus } from './pool-bonus';
 
 // ---------------------------------------------------------------------------
-// Master question pool — 420 questions (42 per chapter x 10 chapters)
+// Master question pool — 500 questions (420 main + 80 bonus)
 // ---------------------------------------------------------------------------
 export const ALL_QUESTIONS: Question[] = [
   ...poolCh01,
@@ -25,6 +26,7 @@ export const ALL_QUESTIONS: Question[] = [
   ...poolCh08,
   ...poolCh09,
   ...poolCh10,
+  ...poolBonus,
 ];
 
 // Quick lookup map: questionId -> Question
@@ -55,7 +57,9 @@ const CHAPTERS = [
   { pool: poolCh10, perQuiz: 2 },
 ] as const;
 
-const QUIZ_COUNT = 21;
+const MAIN_QUIZ_COUNT = 21;
+const BONUS_QUIZ_COUNT = 4;
+const BONUS_QS_PER_QUIZ = 20;
 
 const QUIZ_TITLES: string[] = [
   'Rights, History & Government Basics',
@@ -79,12 +83,18 @@ const QUIZ_TITLES: string[] = [
   'Elections, Voting & Democracy',
   'Economy, Innovation & Energy',
   'Comprehensive Review',
+  // Bonus quizzes (gap practice)
+  'Bonus: Rights, Treaties & Magna Carta',
+  'Bonus: New France & Colonial History',
+  'Bonus: Cold War, Economy & Trade',
+  'Bonus: Regions, Symbols & Government',
 ];
 
 function buildQuizzes(): Quiz[] {
   const quizzes: Quiz[] = [];
 
-  for (let quizIdx = 0; quizIdx < QUIZ_COUNT; quizIdx++) {
+  // Main quizzes (1-21): 2 questions per chapter per quiz
+  for (let quizIdx = 0; quizIdx < MAIN_QUIZ_COUNT; quizIdx++) {
     const questionIds: string[] = [];
 
     for (const chapter of CHAPTERS) {
@@ -101,6 +111,27 @@ function buildQuizzes(): Quiz[] {
       id: `quiz-${String(quizIdx + 1).padStart(2, '0')}`,
       number: quizIdx + 1,
       title: QUIZ_TITLES[quizIdx] ?? `Practice Quiz ${quizIdx + 1}`,
+      questionIds,
+    });
+  }
+
+  // Bonus quizzes (22-25): 20 questions each from the bonus pool
+  for (let bIdx = 0; bIdx < BONUS_QUIZ_COUNT; bIdx++) {
+    const quizNum = MAIN_QUIZ_COUNT + bIdx + 1;
+    const startIdx = bIdx * BONUS_QS_PER_QUIZ;
+    const questionIds: string[] = [];
+
+    for (let j = 0; j < BONUS_QS_PER_QUIZ; j++) {
+      const q = poolBonus[startIdx + j];
+      if (q) {
+        questionIds.push(q.id);
+      }
+    }
+
+    quizzes.push({
+      id: `quiz-${String(quizNum).padStart(2, '0')}`,
+      number: quizNum,
+      title: QUIZ_TITLES[quizNum - 1] ?? `Bonus Quiz ${bIdx + 1}`,
       questionIds,
     });
   }
@@ -133,4 +164,5 @@ export {
   poolCh08,
   poolCh09,
   poolCh10,
+  poolBonus,
 };

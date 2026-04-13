@@ -14,7 +14,7 @@ export function Header() {
 
   const path = location.pathname;
   const isSubpage = path.split('/').length > 2;
-  const title = TITLES[path] || (path.startsWith('/study/') ? 'Chapter' : path.startsWith('/quiz/') ? 'Quiz' : 'Citizenship Prep');
+  const title = TITLES[path] || (path.startsWith('/study/') ? 'Chapter' : path === '/quiz/review' ? 'Review Mistakes' : path.startsWith('/quiz/') ? 'Quiz' : 'Citizenship Prep');
 
   return (
     <header className="sticky top-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">

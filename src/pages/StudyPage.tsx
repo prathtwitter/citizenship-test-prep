@@ -7,7 +7,7 @@ export function StudyPage() {
 
   return (
     <div className="space-y-3 py-4">
-      <p className="text-sm text-gray-500 dark:text-gray-400">10 chapters from "Discover Canada"</p>
+      <p className="text-sm text-gray-500 dark:text-gray-400">{chapters.length} chapters from "Discover Canada"</p>
       {chapters.map((ch) => {
         const cp = progress.chapters[ch.id];
         const read = cp?.completedSections.length || 0;
